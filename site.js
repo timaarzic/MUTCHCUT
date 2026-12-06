@@ -91,25 +91,20 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   for (const section of document.querySelectorAll('.section h2, .steps li')) observer.observe(section);
 }
 
-const artwork = document.querySelector('.art');
-const pointerMotion = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
-if (artwork) {
-  let frame = 0;
-  artwork.addEventListener('pointermove', event => {
-    if (!pointerMotion.matches || frame) return;
-    frame = requestAnimationFrame(() => {
-      const box = artwork.getBoundingClientRect();
-      const x = ((event.clientX - box.left) / box.width - 0.5) * 12;
-      const y = ((event.clientY - box.top) / box.height - 0.5) * 8;
-      artwork.style.setProperty('--art-x', x.toFixed(1) + 'px');
-      artwork.style.setProperty('--art-y', y.toFixed(1) + 'px');
-      frame = 0;
-    });
+
+const film = document.querySelector('.film');
+if (film) {
+  const video = film.querySelector('video');
+  const play = film.querySelector('.film-play');
+  play.hidden = false;
+  play.addEventListener('click', async () => {
+    try {
+      await video.play();
+    } catch {
+      play.hidden = true;
+      video.focus();
+    }
   });
-  artwork.addEventListener('pointerleave', () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    artwork.style.removeProperty('--art-x');
-    artwork.style.removeProperty('--art-y');
-  });
+  video.addEventListener('play', () => { play.hidden = true; });
+  video.addEventListener('ended', () => { play.hidden = false; });
 }
