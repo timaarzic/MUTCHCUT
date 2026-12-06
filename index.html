@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101714">
+    <title>Главная — MUTCHCUT</title>
+    <meta name="description" content="Футбольные видеовизитки из ваших матчей. Примеры, условия монтажа и связь с Тимуром Арзыевым.">
+    <link rel="icon" href="assets/mark.png">
+    <link rel="preload" as="font" type="font/woff" crossorigin href="assets/display.woff">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">К содержанию</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html" aria-label="MUTCHCUT — главная">
+          <img src="assets/mark.png" alt="" width="35" height="35">
+          <span>MUTCHCUT</span>
+        </a>
+        <nav aria-label="Основная навигация">
+          <a href="work.html">Работы</a>
+          <a href="service.html">Видеовизитка</a>
+          <a href="story.html">Обо мне</a>
+          <a href="contact.html">Контакты</a>
+        </nav>
+        <a class="top-cta" href="contact.html#write">Обсудить видео<span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <button class="menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav id="mobile-nav" aria-label="Мобильная навигация" hidden>
+        <a href="work.html">Работы</a>
+        <a href="service.html">Видеовизитка</a>
+        <a href="story.html">Обо мне</a>
+        <a href="contact.html">Контакты</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div class="hero-type">
+              <div class="eyebrow">
+                <i></i>Футбольные видеовизитки</div>
+              <h1>
+                <span>Твоя игра.</span>
+                <span>В одном</span>
+                <em>видео.</em>
+              </h1>
+              <p>Собираю твои действия на поле в ролик, который удобно отправить тренеру, в клуб или академию.</p>
+              <div class="actions">
+                <a class="button" href="work.html#film">Смотреть пример<i class="play" aria-hidden="true"></i>
+                </a>
+                <a class="textlink" href="service.html">Как это работает<span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+            <div class="art" aria-hidden="true">
+              <div class="pitch"></div>
+              <div class="disc"></div>
+              <div class="pitch-lines"></div>
+              <div class="ten">10</div>
+              <div class="sweep"></div>
+              <img class="striker" src="assets/striker.webp" alt="" fetchpriority="high">
+              <i class="corner tl"></i>
+              <i class="corner br"></i>
+              <span class="film-holes"></span>
+            </div>
+          </div>
+          <a class="preview" href="work.html#film">
+            <div class="reel-stills">
+              <img src="assets/play.webp" alt="">
+              <img src="assets/field.webp" alt="">
+              <img src="assets/wide.webp" alt="">
+            </div>
+            <div>
+              <small>ДЕМОНСТРАЦИОННЫЙ РОЛИК</small>
+              <strong>Видеовизитка футболиста</strong>
+            </div>
+            <span class="clock">01:30</span>
+            <span class="preview-go">
+              <i class="play" aria-hidden="true"></i>
+            </span>
+          </a>
+        </div>
+      </section>
+      <section class="paper section" id="compare">
+        <div class="wrap compare-grid">
+          <div>
+            <div class="eyebrow">
+              <i></i>Разбор монтажа</div>
+            <h2>Один эпизод.<br>Два взгляда.</h2>
+            <p>На общем плане легко потерять игрока. Переключи подачу и посмотри, как короткая отметка перед рывком направляет взгляд.</p>
+            <div class="switch" role="group" aria-label="Подача эпизода">
+              <button data-mode="raw" aria-pressed="false">Исходник</button>
+              <button data-mode="cut" aria-pressed="true">Монтаж</button>
+            </div>
+          </div>
+          <div class="comparison" data-view="cut">
+            <div class="scene">
+              <video playsinline muted preload="none" poster="assets/play.webp" src="assets/episode.mp4" aria-label="Игровой эпизод"></video>
+              <span class="tracker" aria-hidden="true"></span>
+              <span class="scene-tag">MUTCHCUT</span>
+            </div>
+            <div class="scene-controls">
+              <button class="clip-control">
+                <i class="play" aria-hidden="true"></i>
+                <span>Смотреть эпизод</span>
+              </button>
+              <span class="mode-text" aria-live="polite">С отметкой игрока</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="wrap two">
+          <div>
+            <div class="eyebrow">
+              <i></i>Видеовизитка</div>
+            <h2>Из матча —<br>в портфолио.</h2>
+          </div>
+          <div>
+            <p>Отбираем игровые действия, обозначаем футболиста перед эпизодом и оставляем достаточно времени, чтобы увидеть продолжение атаки.</p>
+            <div class="price-line">
+              <strong>2 500 ₽</strong>
+              <span>Одна горизонтальная<br>видеовизитка</span>
+            </div>
+            <a class="textlink" href="service.html">Что входит в заказ<span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="soft section">
+        <div class="wrap two">
+          <div>
+            <div class="eyebrow">
+              <i></i>Автор проекта</div>
+            <h2>Тимур Арзыев</h2>
+          </div>
+          <div>
+            <p>Я пришёл к монтажу через собственные матчи. На левом фланге мне важно увидеть, куда игрок открылся ещё до передачи. Эту деталь я ищу и в видеовизитках.</p>
+            <a class="textlink" href="story.html">Моя история<span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="endcap">
+        <div class="wrap">
+          <h2>ЕСТЬ ЗАПИСЬ МАТЧА?</h2>
+          <a class="button ink" href="contact.html#write">Обсудить видеовизитку<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.png" alt="" width="35" height="35">
+          <span>MUTCHCUT</span>
+        </a>
+        <span>Видеовизитки футболистов</span>
+        <a href="https://t.me/Sellstrikk">Telegram <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
