@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#f6f6ef">
+    <meta name="theme-color" content="#101512">
     <title>Обо мне — MUTCHCUT</title>
     <meta name="description" content="Тимур Арзыев о футболе, своей видеовизитке и проекте MUTCHCUT.">
     <link rel="icon" href="assets/mark.png">
-    <link rel="preload" as="font" type="font/woff" crossorigin href="assets/display.woff">
-    <link rel="stylesheet" href="style.css?v=2">
-    <script defer src="site.js?v=2"></script>
+    <link rel="preload" as="font" type="font/woff" crossorigin href="headline.woff">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script defer src="site.js?v=3"></script>
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -19,21 +19,21 @@
           <img src="assets/mark.png" alt="" width="35" height="35">
           <span>MUTCHCUT</span>
         </a>
-        <nav aria-label="Основная навигация">
+        <nav class="desktop-nav" aria-label="Основная навигация">
           <a href="work.html">Работы</a>
-          <a href="service.html">Услуга</a>
+          <a href="service.html">Монтаж</a>
           <a href="story.html" aria-current="page">Обо мне</a>
         </nav>
-        <a class="top-cta" href="contact.html#write">Связаться<i class="arrow" aria-hidden="true"></i>
+        <a class="top-cta" href="contact.html#write">Связаться<span class="arrow" aria-hidden="true"></span>
         </a>
-        <button class="menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+        <button type="button" class="menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
           <span></span>
           <span></span>
         </button>
       </div>
       <nav id="mobile-nav" aria-label="Мобильная навигация" hidden>
         <a href="work.html">Работы</a>
-        <a href="service.html">Услуга</a>
+        <a href="service.html">Монтаж</a>
         <a href="story.html" aria-current="page">Обо мне</a>
         <a href="contact.html">Контакты</a>
       </nav>
@@ -42,25 +42,23 @@
       <section class="wrap subpage">
         <div class="two story-intro">
           <div class="page-lead">
-            <h1>Тимур<br>
-              <span class="stroke">Арзыев.</span>
-            </h1>
+            <h1>Тимур<span class="highlight">Арзыев</span></h1>
             <p>Я восемь лет в футболе. Играю слева в атаке и в центре под нападающим. MUTCHCUT вырос из работы над моей собственной видеовизиткой.</p>
           </div>
           <figure class="story-photo">
             <img src="assets/play.webp" alt="Игровой эпизод у боковой линии">
-            <figcaption>Из матчевых записей проекта</figcaption>
+            <figcaption>Кадр из игровой записи</figcaption>
           </figure>
         </div>
       </section>
       <section class="paper section">
         <div class="wrap editorial">
-          <h2>Как появился MUTCHCUT</h2>
+          <h2>Как появился <span class="highlight">MUTCHCUT</span></h2>
           <div>
             <p>Когда собираешь собственные матчи в один ролик, быстро замечаешь, сколько решают границы эпизода. Начни запись с касания — и зритель пропустит рывок, благодаря которому ты получил мяч.</p>
             <p>Именно поэтому я оставляю в кадре партнёров, соперников и развитие атаки. Перед началом действия обозначаю игрока, а дальше даю посмотреть сам футбол.</p>
             <p>Так появился подход MUTCHCUT. В готовом ролике тренер может увидеть, как футболист принимает решения в игре.</p>
-            <a class="textlink" href="work.html#film">Посмотреть мою работу<span class="arrow" aria-hidden="true">↗</span>
+            <a class="textlink" href="work.html#film">Посмотреть мою работу<span class="arrow" aria-hidden="true"></span>
             </a>
           </div>
         </div>
@@ -72,7 +70,7 @@
           <img src="assets/mark.png" alt="" width="35" height="35">
           <span>MUTCHCUT</span>
         </a>
-        <a href="https://t.me/Sellstrikk">Telegram <span class="arrow" aria-hidden="true">↗</span>
+        <a href="https://t.me/Sellstrikk">Telegram <span class="arrow" aria-hidden="true"></span>
         </a>
       </div>
     </footer>

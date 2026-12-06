@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#f6f6ef">
-    <title>Главная — MUTCHCUT</title>
+    <meta name="theme-color" content="#101512">
+    <title>MUTCHCUT — футбольные видеовизитки</title>
     <meta name="description" content="Футбольные видеовизитки из ваших матчей. Примеры, условия монтажа и связь с Тимуром Арзыевым.">
     <link rel="icon" href="assets/mark.png">
-    <link rel="preload" as="font" type="font/woff" crossorigin href="assets/display.woff">
-    <link rel="stylesheet" href="style.css?v=2">
-    <script defer src="site.js?v=2"></script>
+    <link rel="preload" as="font" type="font/woff" crossorigin href="headline.woff">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script defer src="site.js?v=3"></script>
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -19,21 +19,21 @@
           <img src="assets/mark.png" alt="" width="35" height="35">
           <span>MUTCHCUT</span>
         </a>
-        <nav aria-label="Основная навигация">
+        <nav class="desktop-nav" aria-label="Основная навигация">
           <a href="work.html">Работы</a>
-          <a href="service.html">Услуга</a>
+          <a href="service.html">Монтаж</a>
           <a href="story.html">Обо мне</a>
         </nav>
-        <a class="top-cta" href="contact.html#write">Связаться<i class="arrow" aria-hidden="true"></i>
+        <a class="top-cta" href="contact.html#write">Связаться<span class="arrow" aria-hidden="true"></span>
         </a>
-        <button class="menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+        <button type="button" class="menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
           <span></span>
           <span></span>
         </button>
       </div>
       <nav id="mobile-nav" aria-label="Мобильная навигация" hidden>
         <a href="work.html">Работы</a>
-        <a href="service.html">Услуга</a>
+        <a href="service.html">Монтаж</a>
         <a href="story.html">Обо мне</a>
         <a href="contact.html">Контакты</a>
       </nav>
@@ -41,29 +41,29 @@
     <main id="main">
       <section class="wrap hero">
         <div class="hero-copy">
-          <p class="category">Футбольные видеовизитки</p>
-          <h1>Твоя игра<br>в одном <span class="stroke">видео.</span>
-          </h1>
+          <p class="category">Видеовизитки для футболистов</p>
+          <h1>Твоя игра<span class="highlight">В одном видео</span></h1>
           <p class="lead">Собираю из твоих матчей ролик, по которому тренер увидит, как ты играешь и принимаешь решения.</p>
           <div class="actions">
             <a class="button" href="work.html#film">
               <i class="play" aria-hidden="true"></i>Смотреть пример</a>
-            <a class="textlink" href="service.html">Что входит<i class="arrow" aria-hidden="true"></i>
+            <a class="textlink" href="service.html">Условия монтажа<span class="arrow" aria-hidden="true"></span>
             </a>
           </div>
         </div>
         <figure class="hero-photo">
           <img src="hero-stadium.webp" width="1448" height="1086" alt="Футболист под десятым номером ведёт мяч по полю." fetchpriority="high">
+          <span class="hero-mark" aria-hidden="true"></span>
         </figure>
       </section>
       <section class="paper section" id="compare">
         <div class="wrap compare-grid">
           <div>
-            <h2>Кого смотреть в кадре?</h2>
-            <p>Включи отметку перед началом эпизода. Когда мяч пойдёт в игру, рамка исчезнет.</p>
+            <h2>Взгляд на <span class="highlight">игрока</span></h2>
+            <p>Один эпизод в двух вариантах. В монтаже рамка помогает найти игрока до того, как начинается действие.</p>
             <div class="switch" role="group" aria-label="Подача эпизода">
-              <button data-mode="raw" aria-pressed="false">Исходник</button>
-              <button data-mode="cut" aria-pressed="true">Монтаж</button>
+              <button type="button" data-mode="raw" aria-pressed="false">Исходник</button>
+              <button type="button" data-mode="cut" aria-pressed="true">Монтаж</button>
             </div>
           </div>
           <div class="comparison" data-view="cut">
@@ -72,23 +72,23 @@
               <span class="tracker" aria-hidden="true"></span>
             </div>
             <div class="scene-controls">
-              <button class="clip-control">
+              <button type="button" class="clip-control">
                 <i class="play" aria-hidden="true"></i>
                 <span>Смотреть эпизод</span>
               </button>
-              <span class="mode-text" aria-live="polite">С отметкой игрока</span>
+              <span class="mode-text" aria-live="polite">С отметкой в начале</span>
             </div>
           </div>
         </div>
       </section>
       <section class="wrap order-row">
         <div>
-          <h2>Твоя видеовизитка</h2>
-          <p>Карточка игрока, игровые эпизоды и контакты в одном ролике.</p>
+          <h2>Твоя <span class="highlight">видеовизитка</span></h2>
+          <p>Карточка игрока, эпизоды с твоим участием и контакты для тренера.</p>
         </div>
         <div class="order-actions">
           <strong>2 500 ₽</strong>
-          <a class="button" href="contact.html#write">Обсудить заказ<i class="arrow" aria-hidden="true"></i>
+          <a class="button" href="contact.html#write">Обсудить заказ<span class="arrow" aria-hidden="true"></span>
           </a>
         </div>
       </section>
@@ -99,7 +99,7 @@
           <img src="assets/mark.png" alt="" width="35" height="35">
           <span>MUTCHCUT</span>
         </a>
-        <a href="https://t.me/Sellstrikk">Telegram <span class="arrow" aria-hidden="true">↗</span>
+        <a href="https://t.me/Sellstrikk">Telegram <span class="arrow" aria-hidden="true"></span>
         </a>
       </div>
     </footer>

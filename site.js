@@ -18,6 +18,9 @@ document.addEventListener('keydown', event => {
 });
 window.matchMedia('(max-width:720px)').addEventListener('change', () => setMenu(false));
 window.addEventListener('pageshow', () => setMenu(false));
+for (const link of mobileNav.querySelectorAll('a')) {
+  link.addEventListener('click', () => setMenu(false));
+}
 
 const comparison = document.querySelector('.comparison');
 if (comparison) {
@@ -29,16 +32,22 @@ if (comparison) {
 
   for (const option of options) {
     option.addEventListener('click', () => {
+      if (comparison.dataset.view === option.dataset.mode) return;
+      video.pause();
+      if (video.currentTime > 0) video.currentTime = 0;
       comparison.dataset.view = option.dataset.mode;
       for (const item of options) item.setAttribute('aria-pressed', String(item === option));
-      status.textContent = option.dataset.mode === 'cut' ? 'С отметкой игрока' : 'Оригинальный кадр';
+      status.textContent = option.dataset.mode === 'cut' ? 'С отметкой в начале' : 'Без отметки';
+      syncPlayer();
     });
   }
 
   function syncPlayer() {
     const atStart = video.currentTime < 0.08;
-    comparison.classList.toggle('in-motion', !atStart);
+    const preview = video.paused && atStart;
+    comparison.classList.toggle('in-motion', !preview);
     label.textContent = video.paused ? (atStart ? 'Смотреть эпизод' : 'Продолжить') : 'Пауза';
+    control.querySelector('.play').classList.toggle('pause', !video.paused);
   }
 
   control.addEventListener('click', async () => {
@@ -79,32 +88,53 @@ if (copyButton) {
   });
 }
 
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-active');
-        observer.unobserve(entry.target);
-      }
-    }
-  }, { threshold: 0.12 });
-  for (const section of document.querySelectorAll('.section h2, .steps li')) observer.observe(section);
-}
 
+for (const button of document.querySelectorAll('.button, .top-cta, .film-play')) {
+  button.addEventListener('pointerup', () => button.classList.add('is-kicked'));
+  button.addEventListener('animationend', () => button.classList.remove('is-kicked'));
+}
 
 const film = document.querySelector('.film');
 if (film) {
   const video = film.querySelector('video');
   const play = film.querySelector('.film-play');
-  play.hidden = false;
-  play.addEventListener('click', async () => {
+  const chapters = document.querySelector('.chapters');
+  const jumps = Array.from(chapters.querySelectorAll('[data-time]'));
+  const chapterTimes = jumps.map(button => Number(button.dataset.time));
+
+  function syncChapter() {
+    jumps.forEach((button, index) => {
+      const start = chapterTimes[index];
+      const end = chapterTimes[index + 1] ?? Infinity;
+      const active = video.currentTime >= start && video.currentTime < end;
+      if (button.getAttribute('aria-pressed') !== String(active)) {
+        button.setAttribute('aria-pressed', String(active));
+      }
+    });
+  }
+
+  async function playFilm(start) {
+    if (start !== undefined) video.currentTime = start;
     try {
       await video.play();
     } catch {
       play.hidden = true;
       video.focus();
     }
+  }
+
+  play.hidden = false;
+  chapters.hidden = false;
+  play.addEventListener('click', () => playFilm());
+  for (const jump of jumps) {
+    jump.addEventListener('click', () => playFilm(Number(jump.dataset.time)));
+  }
+  video.addEventListener('play', () => {
+    if (document.activeElement === play) video.focus({ preventScroll: true });
+    play.hidden = true;
   });
-  video.addEventListener('play', () => { play.hidden = true; });
   video.addEventListener('ended', () => { play.hidden = false; });
+  for (const event of ['timeupdate', 'seeked', 'loadedmetadata']) {
+    video.addEventListener(event, syncChapter);
+  }
 }

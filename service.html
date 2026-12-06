@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#f6f6ef">
+    <meta name="theme-color" content="#101512">
     <title>Видеовизитка — MUTCHCUT</title>
     <meta name="description" content="Состав видеовизитки, стоимость и подготовка записей матча.">
     <link rel="icon" href="assets/mark.png">
-    <link rel="preload" as="font" type="font/woff" crossorigin href="assets/display.woff">
-    <link rel="stylesheet" href="style.css?v=2">
-    <script defer src="site.js?v=2"></script>
+    <link rel="preload" as="font" type="font/woff" crossorigin href="headline.woff">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script defer src="site.js?v=3"></script>
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -19,21 +19,21 @@
           <img src="assets/mark.png" alt="" width="35" height="35">
           <span>MUTCHCUT</span>
         </a>
-        <nav aria-label="Основная навигация">
+        <nav class="desktop-nav" aria-label="Основная навигация">
           <a href="work.html">Работы</a>
-          <a href="service.html" aria-current="page">Услуга</a>
+          <a href="service.html" aria-current="page">Монтаж</a>
           <a href="story.html">Обо мне</a>
         </nav>
-        <a class="top-cta" href="contact.html#write">Связаться<i class="arrow" aria-hidden="true"></i>
+        <a class="top-cta" href="contact.html#write">Связаться<span class="arrow" aria-hidden="true"></span>
         </a>
-        <button class="menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+        <button type="button" class="menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
           <span></span>
           <span></span>
         </button>
       </div>
       <nav id="mobile-nav" aria-label="Мобильная навигация" hidden>
         <a href="work.html">Работы</a>
-        <a href="service.html" aria-current="page">Услуга</a>
+        <a href="service.html" aria-current="page">Монтаж</a>
         <a href="story.html">Обо мне</a>
         <a href="contact.html">Контакты</a>
       </nav>
@@ -42,13 +42,11 @@
       <section class="wrap subpage">
         <div class="two offer">
           <div class="page-lead">
-            <h1>Видеовизитка<br>
-              <span class="stroke">футболиста.</span>
-            </h1>
-            <p>Твои матчи, отобранные эпизоды и карточка игрока в одном горизонтальном видео.</p>
+            <h1>Монтаж<span class="highlight">Видеовизитки</span></h1>
+            <p>Готовый ролик из твоих матчей, который можно отправить тренеру, в клуб или академию.</p>
           </div>
           <div class="offer-card">
-            <small>Стоимость</small>
+            <p class="offer-label">Одна футбольная видеовизитка</p>
             <strong>2 500 ₽</strong>
             <ul>
               <li>Карточка с данными игрока</li>
@@ -56,15 +54,15 @@
               <li>Выделение футболиста в кадре</li>
               <li>Контакты для связи в финале</li>
             </ul>
-            <p>Один формат. Правки в стоимость не входят, поэтому детали согласуем до монтажа.</p>
-            <a class="button ink" href="contact.html#write">Обсудить заказ<span class="arrow" aria-hidden="true">↗</span>
+            <p>Горизонтальный формат. Правки в стоимость не входят. Состав ролика и срок согласуем до начала монтажа.</p>
+            <a class="button" href="contact.html#write">Обсудить заказ<span class="arrow" aria-hidden="true"></span>
             </a>
           </div>
         </div>
       </section>
       <section class="section paper">
         <div class="wrap">
-          <h2>От записи до ролика</h2>
+          <h2>От записи до <span class="highlight">ролика</span></h2>
           <ol class="steps">
             <li>
               <h3>Присылаешь записи</h3>
@@ -82,7 +80,7 @@
         </div>
       </section>
       <section class="section wrap two">
-        <h2>Перед заказом</h2>
+        <h2>Перед <span class="highlight">заказом</span></h2>
         <div>
           <details>
             <summary>Есть только запись полного матча. Подойдёт?<span aria-hidden="true">+</span>
@@ -113,7 +111,7 @@
           <img src="assets/mark.png" alt="" width="35" height="35">
           <span>MUTCHCUT</span>
         </a>
-        <a href="https://t.me/Sellstrikk">Telegram <span class="arrow" aria-hidden="true">↗</span>
+        <a href="https://t.me/Sellstrikk">Telegram <span class="arrow" aria-hidden="true"></span>
         </a>
       </div>
     </footer>
