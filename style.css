@@ -298,8 +298,8 @@ summary span { color: var(--accent); font: 24px/1 Open,sans-serif; }
 details[open] summary span { transform: rotate(45deg); }
 details p { margin: 1px 0 18px; }
 
-.story-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); }
-.story-photo figcaption { margin-top: 8px; color: var(--text); font-size: 14px; }
+.story-photo img { width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line); }
+.story-intro .page-lead > p + p { margin-top: 12px; }
 .editorial { align-items: start; }
 .editorial .textlink { margin-top: 20px; }
 .contact-grid { min-height: 55vh; }
