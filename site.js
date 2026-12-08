@@ -22,53 +22,6 @@ for (const link of mobileNav.querySelectorAll('a')) {
   link.addEventListener('click', () => setMenu(false));
 }
 
-const comparison = document.querySelector('.comparison');
-if (comparison) {
-  const video = comparison.querySelector('video');
-  const control = comparison.querySelector('.clip-control');
-  const label = control.querySelector('span');
-  const status = comparison.querySelector('.mode-text');
-  const options = document.querySelectorAll('[data-mode]');
-
-  for (const option of options) {
-    option.addEventListener('click', () => {
-      if (comparison.dataset.view === option.dataset.mode) return;
-      video.pause();
-      if (video.currentTime > 0) video.currentTime = 0;
-      comparison.dataset.view = option.dataset.mode;
-      for (const item of options) item.setAttribute('aria-pressed', String(item === option));
-      status.textContent = option.dataset.mode === 'cut' ? 'С отметкой в начале' : 'Без отметки';
-      syncPlayer();
-    });
-  }
-
-  function syncPlayer() {
-    const atStart = video.currentTime < 0.08;
-    const preview = video.paused && atStart;
-    comparison.classList.toggle('in-motion', !preview);
-    label.textContent = video.paused ? (atStart ? 'Смотреть эпизод' : 'Продолжить') : 'Пауза';
-    control.querySelector('.play').classList.toggle('pause', !video.paused);
-  }
-
-  control.addEventListener('click', async () => {
-    if (!video.paused) {
-      video.pause();
-      return;
-    }
-    try {
-      await video.play();
-    } catch {
-      label.textContent = 'Повторить запуск';
-    }
-  });
-
-  for (const event of ['playing', 'pause', 'timeupdate', 'seeked']) video.addEventListener(event, syncPlayer);
-  video.addEventListener('ended', () => {
-    video.currentTime = 0;
-    syncPlayer();
-  });
-}
-
 const copyButton = document.querySelector('.copy');
 if (copyButton) {
   copyButton.addEventListener('click', async () => {
@@ -94,32 +47,35 @@ for (const button of document.querySelectorAll('.button, .top-cta, .film-play'))
   button.addEventListener('animationend', () => button.classList.remove('is-kicked'));
 }
 
-const film = document.querySelector('.film');
-if (film) {
-  const video = film.querySelector('video');
-  const play = film.querySelector('.film-play');
-  const chapters = document.querySelector('.chapters');
+for (const player of document.querySelectorAll('[data-chapter-player]')) {
+  const video = player.querySelector('video');
+  const play = player.querySelector('.film-play');
+  const chapters = player.querySelector('[data-chapters]');
   const jumps = Array.from(chapters.querySelectorAll('[data-time]'));
   const chapterTimes = jumps.map(button => Number(button.dataset.time));
 
   function syncChapter() {
+    const nextChapter = chapterTimes.findIndex(time => time > video.currentTime);
+    const active = nextChapter < 0 ? jumps.length - 1 : Math.max(0, nextChapter - 1);
+    if (chapters.dataset.active === String(active)) return;
+
+    chapters.dataset.active = String(active);
     jumps.forEach((button, index) => {
-      const start = chapterTimes[index];
-      const end = chapterTimes[index + 1] ?? Infinity;
-      const active = video.currentTime >= start && video.currentTime < end;
-      if (button.getAttribute('aria-pressed') !== String(active)) {
-        button.setAttribute('aria-pressed', String(active));
-      }
+      button.setAttribute('aria-pressed', String(index === active));
     });
   }
 
   async function playFilm(start) {
-    if (start !== undefined) video.currentTime = start;
+    if (start !== undefined) {
+      video.currentTime = start;
+      syncChapter();
+    }
     try {
       await video.play();
-    } catch {
+    } catch (error) {
+      if (error.name === 'AbortError') return;
       play.hidden = true;
-      video.focus();
+      video.focus({ preventScroll: true });
     }
   }
 

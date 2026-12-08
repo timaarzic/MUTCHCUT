@@ -8,8 +8,8 @@
     <meta name="description" content="Полный пример футбольной видеовизитки: карточка, игровые эпизоды и контакты в финале.">
     <link rel="icon" href="assets/mark.png">
     <link rel="preload" as="font" type="font/woff" crossorigin href="headline.woff">
-    <link rel="stylesheet" href="style.css?v=3">
-    <script defer src="site.js?v=3"></script>
+    <link rel="stylesheet" href="style.css?v=4">
+    <script defer src="site.js?v=4"></script>
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -20,6 +20,7 @@
           <span>MUTCHCUT</span>
         </a>
         <nav class="desktop-nav" aria-label="Основная навигация">
+          <a href="index.html">Главная</a>
           <a href="work.html" aria-current="page">Работы</a>
           <a href="service.html">Монтаж</a>
           <a href="story.html">Обо мне</a>
@@ -32,6 +33,7 @@
         </button>
       </div>
       <nav id="mobile-nav" aria-label="Мобильная навигация" hidden>
+        <a href="index.html">Главная</a>
         <a href="work.html" aria-current="page">Работы</a>
         <a href="service.html">Монтаж</a>
         <a href="story.html">Обо мне</a>
@@ -39,10 +41,10 @@
       </nav>
     </header>
     <main id="main">
-      <article class="wrap screening">
+      <article class="wrap screening" data-chapter-player>
         <div class="screening-head">
           <h1>Работы<span class="highlight">MUTCHCUT</span></h1>
-          <p>Готовая видеовизитка на 90 секунд. Можно посмотреть целиком или сразу перейти к эпизодам.</p>
+          <p>Видеовизитка длится <strong class="runtime">от 1:30 до 2:30</strong> в зависимости от материала. В примере ниже можно сразу перейти от карточки игрока к игровым эпизодам.</p>
         </div>
         <figure id="film" class="film">
           <div class="player">
@@ -56,7 +58,7 @@
             <span>1:30</span>
           </figcaption>
         </figure>
-        <div class="chapters" role="group" aria-label="Главы видеовизитки" hidden>
+        <div class="chapters" role="group" aria-label="Главы видеовизитки" data-chapters hidden>
           <button type="button" data-time="0" aria-pressed="true"><span>0:00</span>Карточка</button>
           <button type="button" data-time="14" aria-pressed="false"><span>0:14</span>Эпизоды</button>
           <button type="button" data-time="84" aria-pressed="false"><span>1:24</span>Контакты</button>
