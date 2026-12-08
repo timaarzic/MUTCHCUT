@@ -9,16 +9,10 @@
   src: url("assets/body.woff") format("woff");
   font-display: swap;
 }
-@font-face {
-  font-family: Headline;
-  src: url("headline.woff") format("woff");
-  font-weight: 700;
-  font-style: oblique;
-  font-display: swap;
-}
 
 :root {
   color-scheme: dark;
+  --heading-font: Match, "Arial Narrow", Arial, sans-serif;
   --base: #101512;
   --panel: #171f19;
   --surface: #202a21;
@@ -55,12 +49,14 @@ p { color: var(--text); max-width: 54ch; text-wrap: pretty; }
 }
 .skip:focus { translate: 0; }
 
-h1, h2 {
-  font-family: Headline, Arial, sans-serif;
-  font-style: oblique;
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  font-style: italic;
   font-weight: 700;
+}
+h1, h2 {
   text-transform: uppercase;
-  letter-spacing: -.06em;
+  letter-spacing: -.024em;
   text-wrap: balance;
   paint-order: stroke fill;
   -webkit-text-stroke: .048em var(--outline);
@@ -92,7 +88,7 @@ header { background: #141b16; border-bottom: 1px solid var(--line); }
 .bar { min-height: 76px; }
 .brand {
   flex: none; display: inline-flex; align-items: center; gap: 9px;
-  font: italic 700 29px/1 Match, "Arial Narrow", sans-serif;
+  font: italic 700 29px/1 var(--heading-font);
   letter-spacing: -.035em;
 }
 .brand img { height: 32px; width: 32px; object-fit: contain; background: var(--outline); border: 1px solid var(--edge); padding: 3px; border-radius: 50%; }
@@ -346,6 +342,7 @@ footer { background: #141b16; border-top: 1px solid var(--line); }
   .hero { min-height: 0; padding: 31px 0 26px; gap: 23px; }
   .hero h1 { --size: clamp(30px,9.65vw,70px); }
   .hero h1 .highlight { max-width: none; margin-bottom: 18px; }
+  .hero-title-break { display: none; }
   .hero-photo { position: relative; inset: auto; }
   .hero-photo img { aspect-ratio: 4 / 3; height: auto; }
   .hero-photo::after { background: linear-gradient(0deg,#10151280,transparent 27%); }
