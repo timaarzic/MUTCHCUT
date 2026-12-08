@@ -223,7 +223,6 @@ header { background: #141b16; border-bottom: 1px solid var(--line); }
 .order-row h2 { font-size: clamp(28px,3.15vw,50px); }
 .order-row p { margin-top: 10px; }
 .order-actions { flex-wrap: wrap; justify-content: flex-start; gap: 13px 24px; }
-.order-actions strong, .offer-card strong { font: 700 clamp(34px,4vw,54px)/1 Match, sans-serif; white-space: nowrap; }
 
 .screening { max-width: 1110px; }
 .screening-head {
@@ -272,7 +271,6 @@ header { background: #141b16; border-bottom: 1px solid var(--line); }
 }
 .offer h1 { --size: clamp(34px,5vw,74px); }
 .offer-card > .offer-label { margin: 0; }
-.offer-card strong { display: block; margin: 7px 0 20px; font-size: clamp(48px,5.5vw,79px); }
 .offer-card ul { list-style: none; padding: 0; margin: 0 0 18px; }
 .offer-card li { position: relative; margin-block: 7px; padding-left: 18px; }
 .offer-card li::before {
@@ -405,4 +403,70 @@ footer { background: #141b16; border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
   :is(.button,.top-cta,.film-play):active { transform: none; box-shadow: inset 0 0 0 2px currentColor; }
+}
+
+.hero-offer { margin-top: 21px; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .22em 14px; }
+.price-was {
+  position: relative; display: inline-block; font: 700 clamp(19px,2.4vw,27px)/1.12 Match,sans-serif;
+  color: var(--text); white-space: nowrap; text-decoration: none;
+}
+.price-was::before, .price-was::after {
+  content: ""; position: absolute; inset: 52% -.15em auto; height: 3px; pointer-events: none;
+  background: #fa6469; transform: rotate(-9deg); transform-origin: left center;
+  clip-path: polygon(0 41%,14% 12%,31% 26%,57% 0,86% 22%,100% 42%,94% 67%,60% 83%,32% 100%,8% 77%);
+}
+.price-was::after { opacity: .53; height: 2px; top: 57%; transform: rotate(-6deg); }
+.price-now { color: var(--accent); font: italic 700 clamp(36px,4vw,57px)/1 Match,sans-serif; white-space: nowrap; }
+.offer-card .price { margin: 8px 0 20px; }
+.offer-card .price-now { font-size: clamp(46px,6vw,82px); }
+.hero-offer p { margin-top: 6px; font-size: 15px; }
+.hero-offer + .actions { margin-top: 20px; }
+.offer-card .offer-label { margin-bottom: 0; }
+
+#records, #breakdown { scroll-margin-top: 18px; }
+#records + .section { border-top: 1px solid var(--line); padding-top: clamp(25px,4vw,60px); }
+.materials-grid, .checklist-grid {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px;
+  margin: 20px 0 12px; border: 1px solid var(--line); background: var(--line);
+}
+.materials-grid article, .checklist-grid article { background: var(--panel); padding: clamp(18px,3vw,34px); }
+.materials-grid p { margin-top: 9px; }
+.checklist-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin-block: 29px; }
+.checklist-grid h2 { font-size: clamp(21px,2.7vw,35px); }
+.checklist-grid ul { padding-inline-start: 1.15em; margin: 16px 0 0; color: var(--text); }
+.checklist-grid li + li { margin-top: 8px; }
+.checklist-grid li::marker { color: var(--accent); }
+.checklist-send { border-top: 1px solid var(--line); padding-top: 20px; }
+.checklist-send .button, .screening-foot .button { flex: none; }
+
+.case-breakdown {
+  display: grid; grid-template-columns: .8fr 1.2fr; align-items: center;
+  gap: clamp(20px,4vw,56px); border-block: 1px solid var(--line); padding-block: 31px; margin-top: 38px;
+}
+.case-copy { min-width: 0; }
+.case-copy h2 { font-size: clamp(28px,3.2vw,53px); }
+.case-copy .highlight { display: block; }
+.case-copy p { margin-top: 13px; }
+.case-film { min-width: 0; }
+
+@media (max-width: 780px) {
+  .checklist-grid, .case-breakdown { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 560px) {
+  .materials-grid { grid-template-columns: minmax(0,1fr); }
+  .hero-offer { margin-top: 17px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pencil-line {
+    from { scale: 0 1; }
+    to { scale: 1; }
+  }
+  @keyframes offer-price {
+    from { opacity: .45; transform: translateY(3px) rotate(-2deg); }
+    to { opacity: 1; transform: none; }
+  }
+  .price-was::before { animation: pencil-line .32s .15s var(--ease) both; }
+  .price-was::after { animation: pencil-line .28s .27s var(--ease) both; }
+  .price-now { animation: offer-price .34s .30s var(--ease) both; }
 }

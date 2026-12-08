@@ -47,14 +47,15 @@ for (const button of document.querySelectorAll('.button, .top-cta, .film-play'))
   button.addEventListener('animationend', () => button.classList.remove('is-kicked'));
 }
 
-for (const player of document.querySelectorAll('[data-chapter-player]')) {
+for (const player of document.querySelectorAll('[data-player]')) {
   const video = player.querySelector('video');
   const play = player.querySelector('.film-play');
   const chapters = player.querySelector('[data-chapters]');
-  const jumps = Array.from(chapters.querySelectorAll('[data-time]'));
+  const jumps = Array.from(chapters?.querySelectorAll('[data-time]') ?? []);
   const chapterTimes = jumps.map(button => Number(button.dataset.time));
 
   function syncChapter() {
+    if (!chapters) return;
     const nextChapter = chapterTimes.findIndex(time => time > video.currentTime);
     const active = nextChapter < 0 ? jumps.length - 1 : Math.max(0, nextChapter - 1);
     if (chapters.dataset.active === String(active)) return;
@@ -80,7 +81,7 @@ for (const player of document.querySelectorAll('[data-chapter-player]')) {
   }
 
   play.hidden = false;
-  chapters.hidden = false;
+  if (chapters) chapters.hidden = false;
   play.addEventListener('click', () => playFilm());
   for (const jump of jumps) {
     jump.addEventListener('click', () => playFilm(Number(jump.dataset.time)));
@@ -92,5 +93,27 @@ for (const player of document.querySelectorAll('[data-chapter-player]')) {
   video.addEventListener('ended', () => { play.hidden = false; });
   for (const event of ['timeupdate', 'seeked', 'loadedmetadata']) {
     video.addEventListener(event, syncChapter);
+  }
+}
+
+const leadChannels = new Map([
+  ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['telegram', 'Telegram'],
+  ['vk', 'ВКонтакте'], ['avito', 'Авито'], ['youtube', 'YouTube'],
+]);
+const requestedChannel = new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+let leadSource = leadChannels.get(requestedChannel);
+try {
+  if (leadSource) sessionStorage.setItem('mutchcut-lead-channel', requestedChannel);
+  else leadSource = leadChannels.get(sessionStorage.getItem('mutchcut-lead-channel'));
+} catch {
+  // A direct campaign link still works when storage is disabled.
+}
+
+if (leadSource) {
+  for (const link of document.querySelectorAll('[data-telegram-draft]')) {
+    const url = new URL(link.href);
+    const draft = url.searchParams.get('text');
+    url.searchParams.set('text', draft + '\nИсточник: ' + leadSource);
+    link.href = url.href;
   }
 }

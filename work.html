@@ -4,12 +4,24 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#101512">
-    <title>Работы — MUTCHCUT</title>
+    <title>Пример футбольной видеовизитки и разбор монтажа — MUTCHCUT</title>
     <meta name="description" content="Полный пример футбольной видеовизитки: карточка, игровые эпизоды и контакты в финале.">
+    <link rel="canonical" href="https://timaarzic.github.io/MUTCHCUT/work.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="MUTCHCUT">
+    <meta property="og:title" content="Пример футбольной видеовизитки и разбор монтажа — MUTCHCUT">
+    <meta property="og:description" content="Полный пример футбольной видеовизитки: карточка, игровые эпизоды и контакты в финале.">
+    <meta property="og:url" content="https://timaarzic.github.io/MUTCHCUT/work.html">
+    <meta property="og:image" content="https://timaarzic.github.io/MUTCHCUT/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MUTCHCUT. Футбольные видеовизитки из твоих матчей.">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/mark.png">
     <link rel="preload" as="font" type="font/woff" crossorigin href="headline.woff">
-    <link rel="stylesheet" href="style.css?v=4">
-    <script defer src="site.js?v=4"></script>
+    <link rel="stylesheet" href="style.css?v=5">
+    <script defer src="site.js?v=5"></script>
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -41,7 +53,7 @@
       </nav>
     </header>
     <main id="main">
-      <article class="wrap screening" data-chapter-player>
+      <article class="wrap screening" data-player>
         <div class="screening-head">
           <h1>Работы<span class="highlight">MUTCHCUT</span></h1>
           <p>Видеовизитка длится <strong class="runtime">от 1:30 до 2:30</strong> в зависимости от материала. В примере ниже можно сразу перейти от карточки игрока к игровым эпизодам.</p>
@@ -63,9 +75,24 @@
           <button type="button" data-time="14" aria-pressed="false"><span>0:14</span>Эпизоды</button>
           <button type="button" data-time="84" aria-pressed="false"><span>1:24</span>Контакты</button>
         </div>
+        <section class="case-breakdown" id="breakdown">
+          <div class="case-copy">
+            <h2>Один эпизод<span class="highlight">В двух версиях</span></h2>
+            <p>На общем плане несколько футболистов рядом. Перед началом эпизода я на секунду отмечаю нужного игрока. Дальше остаётся полный кадр, чтобы тренер видел мяч, партнёров и развитие атаки.</p>
+          </div>
+          <figure class="film case-film" data-player>
+            <div class="player">
+              <video controls playsinline preload="none" poster="case-episode.webp" src="case-episode.mp4" aria-label="Один игровой эпизод сначала без отметки, затем с отметкой футболиста"></video>
+              <button class="film-play" type="button" hidden aria-label="Воспроизвести сравнение исходника и монтажа">
+                <i class="play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <figcaption><span>Исходник и монтаж</span><span>0:11</span></figcaption>
+          </figure>
+        </section>
         <div class="screening-foot">
           <p>Соберём видеовизитку из твоих матчей?</p>
-          <a class="button" href="contact.html#write">Обсудить видео<span class="arrow" aria-hidden="true"></span>
+          <a class="button" data-telegram-draft href="https://t.me/Sellstrikk?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20MUTCHCUT.%0A%D0%9C%D0%BE%D1%8F%20%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D1%8F%3A%20%0A%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%20%28%D0%B5%D1%81%D0%BB%D0%B8%20%D0%B5%D1%81%D1%82%D1%8C%29%3A%20">Показать свои записи<span class="arrow" aria-hidden="true"></span>
           </a>
         </div>
       </article>
