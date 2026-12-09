@@ -3,6 +3,16 @@
 const menuButton = document.querySelector('.menu');
 const mobileNav = document.getElementById('mobile-nav');
 
+const storyGallery = document.querySelector('.story-gallery');
+if (storyGallery && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const galleryObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    storyGallery.classList.add('is-in-view');
+    galleryObserver.disconnect();
+  }, { threshold: .2 });
+  galleryObserver.observe(storyGallery);
+}
+
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
