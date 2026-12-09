@@ -20,8 +20,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/mark.png">
     <link rel="preload" as="font" type="font/woff" crossorigin href="assets/display.woff">
-    <link rel="stylesheet" href="style.css?v=6">
-    <script defer src="site.js?v=5"></script>
+    <link rel="stylesheet" href="style.css?v=compare-cut">
+    <script defer src="site.js?v=compare-cut"></script>
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -53,42 +53,50 @@
       </nav>
     </header>
     <main id="main">
-      <article class="wrap screening" data-player>
+      <article class="wrap screening">
         <div class="screening-head">
           <h1>Работы<span class="highlight">MATCHCUT</span></h1>
           <p>Видеовизитка длится <strong class="runtime">от 1:30 до 2:30</strong> в зависимости от материала. В примере ниже можно сразу перейти от карточки игрока к игровым эпизодам.</p>
         </div>
-        <figure id="film" class="film">
-          <div class="player">
-            <video controls playsinline preload="none" poster="assets/field.webp" src="assets/portfolio.mp4" aria-label="Пример футбольной видеовизитки"></video>
-            <button class="film-play" type="button" hidden aria-label="Воспроизвести видеовизитку">
-              <i class="play" aria-hidden="true"></i>
-            </button>
+        <div data-player>
+          <figure id="film" class="film">
+            <div class="player">
+              <video controls playsinline preload="none" poster="assets/field.webp" src="assets/portfolio.mp4" aria-label="Пример футбольной видеовизитки"></video>
+              <button class="film-play" type="button" hidden aria-label="Воспроизвести видеовизитку">
+                <i class="play" aria-hidden="true"></i>
+              </button>
+            </div>
+            <figcaption>
+              <span>Пример футбольной видеовизитки</span>
+              <span>1:30</span>
+            </figcaption>
+          </figure>
+          <div class="chapters" role="group" aria-label="Главы видеовизитки" data-chapters hidden>
+            <button type="button" data-time="0" aria-pressed="true"><span>0:00</span>Карточка</button>
+            <button type="button" data-time="14" aria-pressed="false"><span>0:14</span>Эпизоды</button>
+            <button type="button" data-time="84" aria-pressed="false"><span>1:24</span>Контакты</button>
           </div>
-          <figcaption>
-            <span>Пример футбольной видеовизитки</span>
-            <span>1:30</span>
-          </figcaption>
-        </figure>
-        <div class="chapters" role="group" aria-label="Главы видеовизитки" data-chapters hidden>
-          <button type="button" data-time="0" aria-pressed="true"><span>0:00</span>Карточка</button>
-          <button type="button" data-time="14" aria-pressed="false"><span>0:14</span>Эпизоды</button>
-          <button type="button" data-time="84" aria-pressed="false"><span>1:24</span>Контакты</button>
         </div>
         <section class="case-breakdown" id="breakdown">
           <div class="case-copy">
             <h2>Один эпизод<span class="highlight">В двух версиях</span></h2>
-            <p>На общем плане несколько футболистов рядом. Перед началом эпизода я на секунду отмечаю нужного игрока. Дальше остаётся полный кадр, чтобы тренер видел мяч, партнёров и развитие атаки.</p>
+            <p>В версии с монтажом я на мгновение останавливаю первый кадр и выделяю игрока. Дальше эпизод идёт в обычном темпе, чтобы было видно мяч, партнёров и развитие атаки.</p>
           </div>
-          <figure class="film case-film" data-player>
-            <div class="player">
-              <video controls playsinline preload="none" poster="case-episode.webp" src="case-episode.mp4" aria-label="Один игровой эпизод сначала без отметки, затем с отметкой футболиста"></video>
-              <button class="film-play" type="button" hidden aria-label="Воспроизвести сравнение исходника и монтажа">
-                <i class="play" aria-hidden="true"></i>
-              </button>
+          <div class="case-media" data-player>
+            <div class="chapters case-chapters" role="group" aria-label="Версии эпизода" data-chapters hidden>
+              <button type="button" data-time="0" aria-controls="case-video" aria-pressed="true"><span>0:00</span>Исходник</button>
+              <button type="button" data-time="4" aria-controls="case-video" aria-pressed="false"><span>0:04</span>Монтаж</button>
             </div>
-            <figcaption><span>Исходник и монтаж</span><span>0:11</span></figcaption>
-          </figure>
+            <figure class="film">
+              <div class="player">
+                <video id="case-video" controls playsinline preload="metadata" poster="case-episode.webp?v=compare-cut" src="case-episode.mp4?v=compare-cut" aria-label="Сравнение исходного эпизода с версией, в которой выделен игрок"></video>
+                <button class="film-play" type="button" hidden aria-label="Воспроизвести сравнение исходника и монтажа">
+                  <i class="play" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption><a class="case-file" href="case-episode.mp4?v=compare-cut">Открыть видео MP4</a><span>8,7 с</span></figcaption>
+            </figure>
+          </div>
         </section>
         <div class="screening-foot">
           <p>Соберём видеовизитку из твоих матчей?</p>

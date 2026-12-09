@@ -63,6 +63,7 @@ for (const player of document.querySelectorAll('[data-player]')) {
   const chapters = player.querySelector('[data-chapters]');
   const jumps = Array.from(chapters?.querySelectorAll('[data-time]') ?? []);
   const chapterTimes = jumps.map(button => Number(button.dataset.time));
+  let pendingStart;
 
   function syncChapter() {
     if (!chapters) return;
@@ -78,8 +79,12 @@ for (const player of document.querySelectorAll('[data-player]')) {
 
   async function playFilm(start) {
     if (start !== undefined) {
-      video.currentTime = start;
-      syncChapter();
+      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+        video.currentTime = start;
+        syncChapter();
+      } else {
+        pendingStart = start;
+      }
     }
     try {
       await video.play();
@@ -96,12 +101,19 @@ for (const player of document.querySelectorAll('[data-player]')) {
   for (const jump of jumps) {
     jump.addEventListener('click', () => playFilm(Number(jump.dataset.time)));
   }
-  video.addEventListener('play', () => {
+  video.addEventListener('playing', () => {
     if (document.activeElement === play) video.focus({ preventScroll: true });
     play.hidden = true;
   });
   video.addEventListener('ended', () => { play.hidden = false; });
-  for (const event of ['timeupdate', 'seeked', 'loadedmetadata']) {
+  video.addEventListener('loadedmetadata', () => {
+    if (pendingStart !== undefined) {
+      video.currentTime = pendingStart;
+      pendingStart = undefined;
+    }
+    syncChapter();
+  });
+  for (const event of ['timeupdate', 'seeked']) {
     video.addEventListener(event, syncChapter);
   }
 }
