@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 153" preserveAspectRatio="none">
+  <defs>
+    <path id="cloth" d="M160 0H101C58 0 29 4 17 27C7 46 10 82 6 128Q4 137 12 141C27 146 49 149 66 144Q72 142 72 133C72 117 77 105 91 101C100 99 108 100 119 100H160Z"/>
+    <clipPath id="edge"><use href="#cloth"/></clipPath>
+    <linearGradient id="surface" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#50633c"/>
+      <stop offset=".12" stop-color="#24321f"/>
+      <stop offset=".54" stop-color="#1b261b"/>
+      <stop offset=".80" stop-color="#263622"/>
+      <stop offset="1" stop-color="#152013"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="126" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070d07" stop-opacity=".58"/>
+      <stop offset=".32" stop-color="#a9c480" stop-opacity=".33"/>
+      <stop offset=".58" stop-color="#141b12" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#141b12" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="join" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset=".76" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="feather" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="153">
+      <path fill="url(#join)" d="M0 0h160v153H0z"/>
+    </mask>
+    <pattern id="knit" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path d="M.8 0 .2 3M3.8 0l-.6 3" stroke="#edf8c8" stroke-opacity=".14" stroke-width=".85"/>
+      <path d="M0 2.5h3" stroke="#080b08" stroke-opacity=".54"/>
+    </pattern>
+  </defs>
+  <g mask="url(#feather)" clip-path="url(#edge)">
+    <use href="#cloth" fill="url(#surface)"/>
+    <use href="#cloth" fill="url(#fold)"/>
+    <path fill="none" stroke="#78924a" stroke-width="2" d="M5 100q34 10 71 0m-72 29q39 11 69 3"/>
+    <path fill="none" stroke="#c7e66e" stroke-width="6" d="M5 109q36 10 69 1"/>
+    <path fill="none" stroke="#9eb659" stroke-width="2" d="M4 117q39 11 70 0"/>
+    <use href="#cloth" fill="url(#knit)"/>
+    <use href="#cloth" fill="none" stroke="#acbf67" stroke-width="3"/>
+    <path fill="none" stroke="#d4e797" stroke-opacity=".49" stroke-dasharray="2 2" d="M160 8h-59C61 8 36 10 24 32C15 49 17 86 13 130m147-38h-40c-13 0-22-1-31 2-16 5-24 16-25 43"/>
+    <path fill="none" stroke="#c7d786" stroke-width="1.6" d="M12 139q29 10 56 3"/>
+  </g>
+</svg>
