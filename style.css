@@ -714,12 +714,128 @@ footer { background: #141b16; border-top: 1px solid var(--line); }
 }
 .order-panel h2 { font-size: clamp(26px,3.16vw,40px); }
 .order-fields h2 { margin-bottom: 20px; }
+.order-player-layout {
+  display: grid;
+  grid-template-columns: minmax(0,.9fr) minmax(190px,1.1fr);
+  grid-template-areas: "name positions" "records positions";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 16px clamp(14px,2vw,24px);
+}
+.order-player-name { grid-area: name; }
+.order-player-records { grid-area: records; min-width: 0; }
+.order-player-records .order-recording { margin-top: 0; }
+.order-positions { grid-area: positions; min-width: 0; border: 0; padding: 0; margin: 0; }
+.order-positions legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+.position-pitch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-rows: repeat(6,minmax(46px,1fr));
+  grid-template-areas:
+    "left-wing striker right-wing"
+    "left-mid attacking-mid right-mid"
+    ". central-mid ."
+    ". holding-mid ."
+    "left-back centre-back right-back"
+    ". keeper .";
+  place-items: center;
+  min-height: 322px;
+  padding: 12px 11px;
+  border: 1px solid #586e50;
+  border-radius: 4px 12px 4px 4px;
+  background:
+    radial-gradient(ellipse at 50% 27%,#a9ce6333,transparent 80%),
+    repeating-linear-gradient(0deg,#27412b 0 8.333%,#213a26 8.333% 16.667%);
+  box-shadow: inset 0 0 28px #0b190fc4, 0 4px 0 #0d160e;
+}
+.position-pitch:has(.pitch-player input:user-invalid) { border-color: #f89997; }
+.pitch-lines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #c4d6a686;
+  stroke-width: .9;
+  pointer-events: none;
+}
+.pitch-spots { stroke-width: 2.8; stroke-linecap: round; }
+.pitch-player--left-wing { grid-area: left-wing; }
+.pitch-player--striker { grid-area: striker; }
+.pitch-player--right-wing { grid-area: right-wing; }
+.pitch-player--left-mid { grid-area: left-mid; }
+.pitch-player--attacking-mid { grid-area: attacking-mid; }
+.pitch-player--right-mid { grid-area: right-mid; }
+.pitch-player--central-mid { grid-area: central-mid; }
+.pitch-player--holding-mid { grid-area: holding-mid; }
+.pitch-player--left-back { grid-area: left-back; }
+.pitch-player--centre-back { grid-area: centre-back; }
+.pitch-player--right-back { grid-area: right-back; }
+.pitch-player--keeper { grid-area: keeper; }
+.pitch-player { position: relative; width: 49px; min-height: 46px; cursor: pointer; }
+.pitch-player input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pitch-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 46px;
+  border: 1px solid #6e88645e;
+  border-radius: 8px;
+  background: #102115f5;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  box-shadow: 0 2px 3px #122013b0;
+}
+.pitch-marker::before {
+  content: "";
+  width: 21px;
+  height: 18px;
+  background: currentColor;
+  clip-path: polygon(30% 0,40% 0,43% 13%,57% 13%,60% 0,70% 0,100% 20%,89% 49%,75% 43%,75% 100%,25% 100%,25% 43%,11% 49%,0 20%);
+}
+.pitch-marker::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 4px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+  opacity: 0;
+}
+.pitch-player input:hover + .pitch-marker { border-color: var(--accent); }
+.pitch-player input:checked + .pitch-marker {
+  border-color: var(--flash);
+  background: var(--accent);
+  color: var(--base);
+  box-shadow: 0 0 0 2px #ccec6836, 0 4px 8px #0b160c90;
+}
+.pitch-player input:checked + .pitch-marker::after { opacity: 1; }
+.pitch-player input:focus-visible + .pitch-marker { outline: 2px solid var(--flash); outline-offset: 2px; }
 .order-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .order-field { display: grid; gap: 6px; min-width: 0; }
 .order-field label, .order-recording legend { font-weight: 700; font-size: 14px; }
 .order-field small { color: var(--text); font-size: 12px; font-weight: 400; margin-left: 5px; }
 .order-field p { font-size: 13px; }
-.order-field :is(input,select,textarea), #order-preview {
+.order-field :is(input,textarea), #order-preview {
   width: 100%;
   min-height: 46px;
   padding: 10px 12px;
@@ -729,11 +845,9 @@ footer { background: #141b16; border-top: 1px solid var(--line); }
   color: var(--ink);
   font: 16px/1.45 Open,Arial,sans-serif;
 }
-.order-field select:invalid { color: var(--text); }
-.order-field option { color: var(--ink); }
 .order-field :is(input,textarea)::placeholder { color: #a8b4a8; opacity: 1; }
-.order-field :is(input,select,textarea):focus-visible { outline-offset: 2px; border-color: var(--accent); }
-.order-field :is(input,select):user-invalid { border-color: #f89997; }
+.order-field :is(input,textarea):focus-visible { outline-offset: 2px; border-color: var(--accent); }
+.order-field input:user-invalid { border-color: #f89997; }
 .order-field textarea, #order-preview { resize: vertical; }
 .order-recording { padding: 0; margin: 18px 0 0; border: 0; min-width: 0; }
 .order-recording legend { padding: 0; margin-bottom: 7px; }
@@ -786,12 +900,27 @@ footer { background: #141b16; border-top: 1px solid var(--line); }
 @media (max-width: 850px) {
   .order-heading, .order-form { grid-template-columns: minmax(0,1fr); }
 }
+@media (max-width: 560px) {
+  .order-player-layout {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "name" "positions" "records";
+    grid-template-rows: auto;
+  }
+}
 @media (max-width: 480px) {
   .order-heading h1 { --size: clamp(32px,9.5vw,47px); }
   .order-pair { grid-template-columns: minmax(0,1fr); }
   .order-submit { display: grid; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .pitch-marker { transition: color .18s, background-color .18s, box-shadow .22s, border-color .18s, transform .2s var(--ease); }
+  .pitch-player input:checked + .pitch-marker { animation: pitch-select .33s var(--ease); }
+  .pitch-player input:active + .pitch-marker { transform: scale(.91); }
+  @keyframes pitch-select {
+    0% { transform: scale(.91); }
+    54% { transform: scale(1.11); }
+    100% { transform: none; }
+  }
   .order-options span { transition: color .18s, border-color .18s, background-color .24s, box-shadow .24s, transform .24s var(--ease); }
   .order-options label:active span { transform: scale(.96); }
   .order-extra[open] .order-extra-fields, #order-recording-link:not([hidden]) { animation: entrance .28s var(--ease) both; }

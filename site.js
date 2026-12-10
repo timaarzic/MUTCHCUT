@@ -115,6 +115,7 @@ try {
 
 const orderForm = document.getElementById('order-form');
 if (orderForm) {
+  const firstPosition = orderForm.querySelector('input[name="position"]');
   const recordingLink = document.getElementById('order-recording-link');
   const recordingUrl = document.getElementById('order-url');
   const preview = document.getElementById('order-preview');
@@ -127,9 +128,11 @@ if (orderForm) {
     recordingUrl.disabled = sendLater;
 
     const fields = new FormData(orderForm);
+    const positions = fields.getAll('position');
+    firstPosition.setCustomValidity(positions.length ? '' : 'Выбери хотя бы одну позицию на поле.');
     const messageFields = [
       ['Имя', fields.get('player')],
-      ['Позиция', fields.get('position')],
+      [positions.length > 1 ? 'Позиции' : 'Позиция', positions.join(', ')],
       ['Запись', fields.get('recording')],
       ['Ссылка', fields.get('recordingUrl')],
       ['Номер', fields.get('number')],

@@ -20,8 +20,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/mark.png">
     <link rel="preload" as="font" type="font/woff" crossorigin href="assets/display.woff">
-    <link rel="stylesheet" href="style.css?v=sticky-scarf">
-    <script defer src="site.js?v=order"></script>
+    <link rel="stylesheet" href="style.css?v=position-pitch">
+    <script defer src="site.js?v=position-pitch"></script>
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -56,7 +56,6 @@
         <div class="order-heading">
           <div class="page-lead">
             <h1 id="order-title">Заказать<span class="highlight">Видеовизитку</span></h1>
-            <p>Укажи имя и позицию. Если запись уже есть, добавь ссылку. Из этих данных соберётся сообщение для Тимура.</p>
           </div>
           <div class="order-package">
             <strong class="price-now">1 990 ₽</strong>
@@ -69,74 +68,110 @@
         <form class="order-form" id="order-form" aria-label="Заявка на видеовизитку" hidden>
           <div class="order-panel order-fields">
             <h2>Данные <span class="highlight">игрока</span></h2>
-            <div class="order-pair">
-              <div class="order-field">
+            <div class="order-player-layout">
+              <div class="order-field order-player-name">
                 <label for="order-name">Имя</label>
                 <input id="order-name" name="player" autocomplete="given-name" placeholder="Как к тебе обращаться" maxlength="65" pattern=".*\S.*" required>
               </div>
-              <div class="order-field">
-                <label for="order-position">Игровая позиция</label>
-                <select id="order-position" name="position" required>
-                  <option value="" disabled selected>Выбери позицию</option>
-                  <option>Вратарь</option>
-                  <optgroup label="Защита">
-                    <option>Центральный защитник</option>
-                    <option>Левый защитник</option>
-                    <option>Правый защитник</option>
-                  </optgroup>
-                  <optgroup label="Полузащита">
-                    <option>Опорный полузащитник</option>
-                    <option>Центральный полузащитник</option>
-                    <option>Атакующий полузащитник</option>
-                    <option>Левый полузащитник</option>
-                    <option>Правый полузащитник</option>
-                  </optgroup>
-                  <optgroup label="Атака">
-                    <option>Левый вингер</option>
-                    <option>Правый вингер</option>
-                    <option>Нападающий</option>
-                  </optgroup>
-                  <option>Играю на разных позициях</option>
-                </select>
+              <fieldset class="order-positions">
+                <legend>Игровые позиции</legend>
+                <div class="position-pitch">
+                  <svg class="pitch-lines" viewBox="0 0 240 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <rect x="8" y="9" width="224" height="302" rx="3"/>
+                    <path d="M8 160h224 M46 9v49h148V9 M46 311v-49h148v49 M84 9v19h72V9 M84 311v-19h72v19 M104 9V3h32v6 M104 311v6h32v-6 M97 58a26 26 0 0 0 46 0 M97 262a26 26 0 0 1 46 0"/>
+                    <circle cx="120" cy="160" r="29"/>
+                    <path class="pitch-spots" d="M120 160h.01 M120 45h.01 M120 275h.01"/>
+                  </svg>
+                  <label class="pitch-player pitch-player--left-wing" title="Левый вингер">
+                    <input type="checkbox" name="position" value="Левый вингер" aria-label="ЛВ — левый вингер">
+                    <span class="pitch-marker" aria-hidden="true">ЛВ</span>
+                  </label>
+                  <label class="pitch-player pitch-player--striker" title="Нападающий">
+                    <input type="checkbox" name="position" value="Нападающий" aria-label="НП — нападающий">
+                    <span class="pitch-marker" aria-hidden="true">НП</span>
+                  </label>
+                  <label class="pitch-player pitch-player--right-wing" title="Правый вингер">
+                    <input type="checkbox" name="position" value="Правый вингер" aria-label="ПВ — правый вингер">
+                    <span class="pitch-marker" aria-hidden="true">ПВ</span>
+                  </label>
+                  <label class="pitch-player pitch-player--left-mid" title="Левый полузащитник">
+                    <input type="checkbox" name="position" value="Левый полузащитник" aria-label="ЛП — левый полузащитник">
+                    <span class="pitch-marker" aria-hidden="true">ЛП</span>
+                  </label>
+                  <label class="pitch-player pitch-player--attacking-mid" title="Атакующий полузащитник">
+                    <input type="checkbox" name="position" value="Атакующий полузащитник" aria-label="ЦАП — атакующий полузащитник">
+                    <span class="pitch-marker" aria-hidden="true">ЦАП</span>
+                  </label>
+                  <label class="pitch-player pitch-player--right-mid" title="Правый полузащитник">
+                    <input type="checkbox" name="position" value="Правый полузащитник" aria-label="ПП — правый полузащитник">
+                    <span class="pitch-marker" aria-hidden="true">ПП</span>
+                  </label>
+                  <label class="pitch-player pitch-player--central-mid" title="Центральный полузащитник">
+                    <input type="checkbox" name="position" value="Центральный полузащитник" aria-label="ЦП — центральный полузащитник">
+                    <span class="pitch-marker" aria-hidden="true">ЦП</span>
+                  </label>
+                  <label class="pitch-player pitch-player--holding-mid" title="Опорный полузащитник">
+                    <input type="checkbox" name="position" value="Опорный полузащитник" aria-label="ЦОП — опорный полузащитник">
+                    <span class="pitch-marker" aria-hidden="true">ЦОП</span>
+                  </label>
+                  <label class="pitch-player pitch-player--left-back" title="Левый защитник">
+                    <input type="checkbox" name="position" value="Левый защитник" aria-label="ЛЗ — левый защитник">
+                    <span class="pitch-marker" aria-hidden="true">ЛЗ</span>
+                  </label>
+                  <label class="pitch-player pitch-player--centre-back" title="Центральный защитник">
+                    <input type="checkbox" name="position" value="Центральный защитник" aria-label="ЦЗ — центральный защитник">
+                    <span class="pitch-marker" aria-hidden="true">ЦЗ</span>
+                  </label>
+                  <label class="pitch-player pitch-player--right-back" title="Правый защитник">
+                    <input type="checkbox" name="position" value="Правый защитник" aria-label="ПЗ — правый защитник">
+                    <span class="pitch-marker" aria-hidden="true">ПЗ</span>
+                  </label>
+                  <label class="pitch-player pitch-player--keeper" title="Вратарь">
+                    <input type="checkbox" name="position" value="Вратарь" aria-label="ВР — вратарь">
+                    <span class="pitch-marker" aria-hidden="true">ВР</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="order-player-records">
+                <fieldset class="order-recording">
+                  <legend>Какие записи у тебя есть?</legend>
+                  <div class="order-options">
+                    <label><input type="radio" name="recording" value="Полный матч" aria-controls="order-recording-link"><span>Полный матч</span></label>
+                    <label><input type="radio" name="recording" value="Готовые клипы" aria-controls="order-recording-link"><span>Готовые клипы</span></label>
+                    <label><input type="radio" name="recording" value="Пришлю позже" aria-controls="order-recording-link" checked><span>Пришлю позже</span></label>
+                  </div>
+                </fieldset>
+                <div class="order-field" id="order-recording-link" hidden>
+                  <label for="order-url">Ссылка на запись <small>если под рукой</small></label>
+                  <input id="order-url" name="recordingUrl" type="url" inputmode="url" placeholder="https://…" pattern="https?://.+" maxlength="550" disabled aria-describedby="order-link-hint">
+                  <p id="order-link-hint">Подойдёт ссылка с доступом для просмотра.</p>
+                </div>
+                <details class="order-extra">
+                  <summary>Добавить номер, форму или комментарий<span aria-hidden="true"></span></summary>
+                  <div class="order-extra-fields">
+                    <div class="order-pair">
+                      <div class="order-field">
+                        <label for="order-number">Номер на форме</label>
+                        <input id="order-number" name="number" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="Например, 7">
+                      </div>
+                      <div class="order-field">
+                        <label for="order-kit">Цвет формы</label>
+                        <input id="order-kit" name="kit" maxlength="40" placeholder="Например, красная">
+                      </div>
+                    </div>
+                    <div class="order-field">
+                      <label for="order-notes">Комментарий</label>
+                      <textarea id="order-notes" name="notes" rows="2" maxlength="300" placeholder="Например, на 12:40 есть эпизод, который хочу включить"></textarea>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
-            <fieldset class="order-recording">
-              <legend>Какие записи у тебя есть?</legend>
-              <div class="order-options">
-                <label><input type="radio" name="recording" value="Полный матч" aria-controls="order-recording-link"><span>Полный матч</span></label>
-                <label><input type="radio" name="recording" value="Готовые клипы" aria-controls="order-recording-link"><span>Готовые клипы</span></label>
-                <label><input type="radio" name="recording" value="Пришлю позже" aria-controls="order-recording-link" checked><span>Пришлю позже</span></label>
-              </div>
-            </fieldset>
-            <div class="order-field" id="order-recording-link" hidden>
-              <label for="order-url">Ссылка на запись <small>если под рукой</small></label>
-              <input id="order-url" name="recordingUrl" type="url" inputmode="url" placeholder="https://…" pattern="https?://.+" maxlength="550" disabled aria-describedby="order-link-hint">
-              <p id="order-link-hint">Подойдёт ссылка с доступом для просмотра.</p>
-            </div>
-            <details class="order-extra">
-              <summary>Добавить номер, форму или комментарий<span aria-hidden="true"></span></summary>
-              <div class="order-extra-fields">
-                <div class="order-pair">
-                  <div class="order-field">
-                    <label for="order-number">Номер на форме</label>
-                    <input id="order-number" name="number" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="Например, 7">
-                  </div>
-                  <div class="order-field">
-                    <label for="order-kit">Цвет формы</label>
-                    <input id="order-kit" name="kit" maxlength="40" placeholder="Например, красная">
-                  </div>
-                </div>
-                <div class="order-field">
-                  <label for="order-notes">Комментарий</label>
-                  <textarea id="order-notes" name="notes" rows="2" maxlength="300" placeholder="Например, на 12:40 есть эпизод, который хочу включить"></textarea>
-                </div>
-              </div>
-            </details>
           </div>
           <div class="order-panel order-review">
             <h2>Твоя <span class="highlight">заявка</span></h2>
             <p>Проверь черновик. Telegram откроет диалог с Тимуром, где ты сможешь отправить сообщение.</p>
-            <textarea id="order-preview" rows="5" readonly aria-label="Черновик сообщения для Тимура"></textarea>
+            <textarea id="order-preview" rows="7" readonly aria-label="Черновик сообщения для Тимура"></textarea>
             <div class="order-submit">
               <button type="submit" class="button">Открыть в Telegram<span class="arrow" aria-hidden="true"></span></button>
               <button type="button" class="copy" id="order-copy">Скопировать</button>
