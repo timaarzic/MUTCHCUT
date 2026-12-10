@@ -286,30 +286,71 @@ header { background: #141b16; border-bottom: 1px solid var(--line); }
 }
 .steps p, .editorial p + p { margin-top: 12px; }
 .process-section {
-  --tear-height: clamp(17px,2.1vw,30px);
-  --tear: polygon(
-    0 46%, 3% 29%, 5% 57%, 7.7% 15%, 11% 44%, 15% 34%,
-    17.5% 62%, 21.5% 25%, 25% 44%, 29.5% 17%, 32.5% 57%,
-    35.5% 38%, 39.5% 52%, 43% 13%, 46% 35%, 49.5% 25%,
-    53% 58%, 57% 19%, 60.5% 43%, 65% 29%, 69% 59%, 72% 21%,
-    76% 34%, 79% 16%, 82% 55%, 86% 37%, 90% 61%, 94% 19%,
-    97% 42%, 100% 29%, 100% 100%, 0 100%
-  );
+  --rip-depth: clamp(23px,3.8vw,52px);
+  --paper-core: clamp(2px,.36vw,5px);
   position: relative;
-  padding-block: clamp(55px,6.8vw,94px);
-  background: linear-gradient(var(--panel),var(--panel)) 0 center / 100% calc(100% - var(--tear-height) - var(--tear-height) + 2px) no-repeat;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: calc(var(--rip-depth) + clamp(32px,3.7vw,54px));
+  background: linear-gradient(var(--panel),var(--panel))
+    center / 100% calc(100% - var(--rip-depth) - var(--rip-depth) + 2px) no-repeat;
 }
-.process-section::before, .process-section::after {
-  content: "";
+.paper-rip {
   position: absolute;
   inset-inline: 0;
-  height: var(--tear-height);
-  background: linear-gradient(#526647,var(--panel) 91%);
-  clip-path: var(--tear);
+  height: calc(var(--rip-depth) + var(--paper-core) + 2px);
   pointer-events: none;
+  isolation: isolate;
+  filter: drop-shadow(0 -3px 1px #080b09a6);
 }
-.process-section::before { top: 0; }
-.process-section::after { bottom: 0; transform: rotate(180deg); }
+.paper-rip--top {
+  top: 0;
+  --rip-contour: polygon(
+    0 55%, 2.4% 46%, 3.2% 55%, 5.2% 50%, 8.6% 25%, 9.5% 29%,
+    10.1% 44%, 13% 35%, 14.2% 49%, 15.9% 51%, 17.2% 70%, 18.1% 61%,
+    21.8% 65%, 24.9% 44%, 25.7% 49%, 28.5% 41%, 29.6% 52%, 32.7% 43%,
+    33.5% 37%, 35% 49%, 36.3% 45%, 38.9% 64%, 40.3% 62%, 41% 56%,
+    46% 49%, 49.3% 22%, 50.1% 26%, 51.2% 41%, 53.8% 32%, 54.5% 49%,
+    56.9% 53%, 57.4% 66%, 61.2% 61%, 63.5% 53%, 64.2% 62%, 66.9% 48%,
+    69.8% 51%, 72.8% 32%, 73.4% 41%, 75.6% 34%, 76.8% 56%, 78% 50%,
+    82.4% 58%, 84.9% 70%, 86.4% 62%, 90.1% 46%, 91% 58%, 92.4% 48%,
+    94.8% 57%, 97.4% 41%, 98.2% 48%, 100% 43%, 100% 100%, 0 100%
+  );
+}
+.paper-rip--bottom {
+  bottom: 0;
+  transform: scaleY(-1);
+  --rip-contour: polygon(
+    0 42%, 2.3% 48%, 5.7% 30%, 6.6% 39%, 8.6% 34%, 10.4% 52%,
+    12.6% 55%, 13.2% 63%, 16.9% 58%, 18.3% 44%, 19.7% 49%, 22.8% 39%,
+    24.1% 48%, 27.1% 25%, 28% 32%, 28.6% 41%, 31.3% 42%, 32.7% 57%,
+    36.4% 54%, 38.1% 62%, 39.7% 53%, 41% 56%, 44.6% 35%, 45.7% 40%,
+    48.8% 33%, 51.6% 48%, 52.3% 43%, 54.9% 60%, 58.8% 64%, 60.1% 54%,
+    62.7% 58%, 63.6% 48%, 66.8% 42%, 68.4% 27%, 69.3% 34%, 71.8% 28%,
+    73.4% 43%, 75.8% 47%, 77.3% 62%, 80.6% 52%, 82.4% 57%, 85.9% 40%,
+    87% 45%, 89.2% 31%, 91.9% 48%, 93.8% 44%, 95.1% 57%, 98% 54%,
+    100% 44%, 100% 100%, 0 100%
+  );
+}
+.paper-rip::before, .paper-rip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--rip-contour);
+}
+.paper-rip::before {
+  background:
+    repeating-linear-gradient(116deg,transparent 0 2px,#28372665 2.5px 3px,transparent 3.5px 8px),
+    repeating-linear-gradient(68deg,#e1e9c324 0 1px,transparent 1.5px 5px),
+    linear-gradient(100deg,#8c9b74,#c3cba6 23%,#788764 44%,#c9d0ad 66%,#92a17d 91%);
+}
+.paper-rip::after {
+  transform: translateY(var(--paper-core));
+  background:
+    linear-gradient(180deg,transparent 35%,var(--panel) 94%),
+    radial-gradient(circle at 1px 1px,#b8d48922 .65px,transparent .9px) 0 0 / 4px 4px,
+    linear-gradient(180deg,#303e2e 6%,var(--panel) 91%);
+}
 .process-section .steps { gap: clamp(10px,1.25vw,16px); padding: 0; background: transparent; }
 .process-section .steps li {
   position: relative;
