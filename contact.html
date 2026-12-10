@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#101512">
     <title>Заказать футбольную видеовизитку в Telegram — MATCHCUT</title>
-    <meta name="description" content="Обсудить записи матча и заказать футбольную видеовизитку в Telegram.">
+    <meta name="description" content="Заполни короткую заявку на футбольную видеовизитку MATCHCUT и отправь её Тимуру в Telegram.">
     <link rel="canonical" href="https://timaarzic.github.io/MUTCHCUT/contact.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
     <meta property="og:site_name" content="MATCHCUT">
     <meta property="og:title" content="Заказать футбольную видеовизитку в Telegram — MATCHCUT">
-    <meta property="og:description" content="Обсудить записи матча и заказать футбольную видеовизитку в Telegram.">
+    <meta property="og:description" content="Заполни короткую заявку на футбольную видеовизитку MATCHCUT и отправь её Тимуру в Telegram.">
     <meta property="og:url" content="https://timaarzic.github.io/MUTCHCUT/contact.html">
     <meta property="og:image" content="https://timaarzic.github.io/MUTCHCUT/share.jpg?v=matchcut">
     <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/mark.png">
     <link rel="preload" as="font" type="font/woff" crossorigin href="assets/display.woff">
-    <link rel="stylesheet" href="style.css?v=6">
-    <script defer src="site.js?v=5"></script>
+    <link rel="stylesheet" href="style.css?v=scarf">
+    <script defer src="site.js?v=order"></script>
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
@@ -37,7 +37,7 @@
           <a href="service.html">Монтаж</a>
           <a href="story.html">Обо мне</a>
         </nav>
-        <a class="top-cta" href="#write" aria-current="page">Связаться</a>
+        <a class="top-cta" href="https://t.me/Sellstrikk" aria-label="Связаться с Тимуром в Telegram">Связаться<span class="arrow" aria-hidden="true"></span></a>
         <button type="button" class="menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
           <span></span>
           <span></span>
@@ -48,30 +48,103 @@
         <a href="work.html">Работы</a>
         <a href="service.html">Монтаж</a>
         <a href="story.html">Обо мне</a>
-        <a href="contact.html" aria-current="page">Контакты</a>
+        <a href="contact.html" aria-current="page">Заявка</a>
       </nav>
     </header>
     <main id="main">
-      <section class="wrap subpage">
-        <div class="two contact-grid">
+      <section class="wrap subpage order-page" id="write" aria-labelledby="order-title">
+        <div class="order-heading">
           <div class="page-lead">
-            <h1>Обсудим<span class="highlight">Твою игру</span></h1>
-            <p>Напиши, на какой позиции играешь, и пришли ссылку на запись, если она уже есть. Начать можно с одного сообщения.</p>
+            <h1 id="order-title">Заказать<span class="highlight">Видеовизитку</span></h1>
+            <p>Укажи имя и позицию. Если запись уже есть, добавь ссылку. Из этих данных соберётся сообщение для Тимура.</p>
           </div>
-          <article class="contact-card" id="write">
-            <h2>Тимур Арзыев</h2>
-            <p>Telegram · @Sellstrikk</p>
-            <a class="button" data-telegram-draft href="https://t.me/Sellstrikk?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20MATCHCUT.%0A%D0%9C%D0%BE%D1%8F%20%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D1%8F%3A%20%0A%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%20%28%D0%B5%D1%81%D0%BB%D0%B8%20%D0%B5%D1%81%D1%82%D1%8C%29%3A%20">Написать с готовым сообщением<span class="arrow" aria-hidden="true"></span>
-            </a>
-            <hr>
-            <h3>Если удобнее скопировать</h3>
-            <p id="message">Привет! Хочу видеовизитку MATCHCUT.
-Моя позиция: 
-Ссылка на запись (если есть):</p>
-            <button type="button" class="copy">Скопировать текст</button>
-            <span class="copy-status" role="status"></span>
-          </article>
+          <div class="order-package">
+            <strong class="price-now">1 990 ₽</strong>
+            <div>
+              <p>Одна видеовизитка · 1:30–2:30</p>
+              <a class="film-link" href="service.html">Что входит в монтаж<span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
         </div>
+        <form class="order-form" id="order-form" aria-label="Заявка на видеовизитку" hidden>
+          <div class="order-panel order-fields">
+            <h2>Данные <span class="highlight">игрока</span></h2>
+            <div class="order-pair">
+              <div class="order-field">
+                <label for="order-name">Имя</label>
+                <input id="order-name" name="player" autocomplete="given-name" placeholder="Как к тебе обращаться" maxlength="65" pattern=".*\S.*" required>
+              </div>
+              <div class="order-field">
+                <label for="order-position">Игровая позиция</label>
+                <select id="order-position" name="position" required>
+                  <option value="" disabled selected>Выбери позицию</option>
+                  <option>Вратарь</option>
+                  <optgroup label="Защита">
+                    <option>Центральный защитник</option>
+                    <option>Левый защитник</option>
+                    <option>Правый защитник</option>
+                  </optgroup>
+                  <optgroup label="Полузащита">
+                    <option>Опорный полузащитник</option>
+                    <option>Центральный полузащитник</option>
+                    <option>Атакующий полузащитник</option>
+                    <option>Левый полузащитник</option>
+                    <option>Правый полузащитник</option>
+                  </optgroup>
+                  <optgroup label="Атака">
+                    <option>Левый вингер</option>
+                    <option>Правый вингер</option>
+                    <option>Нападающий</option>
+                  </optgroup>
+                  <option>Играю на разных позициях</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="order-recording">
+              <legend>Какие записи у тебя есть?</legend>
+              <div class="order-options">
+                <label><input type="radio" name="recording" value="Полный матч" aria-controls="order-recording-link"><span>Полный матч</span></label>
+                <label><input type="radio" name="recording" value="Готовые клипы" aria-controls="order-recording-link"><span>Готовые клипы</span></label>
+                <label><input type="radio" name="recording" value="Пришлю позже" aria-controls="order-recording-link" checked><span>Пришлю позже</span></label>
+              </div>
+            </fieldset>
+            <div class="order-field" id="order-recording-link" hidden>
+              <label for="order-url">Ссылка на запись <small>если под рукой</small></label>
+              <input id="order-url" name="recordingUrl" type="url" inputmode="url" placeholder="https://…" pattern="https?://.+" maxlength="550" disabled aria-describedby="order-link-hint">
+              <p id="order-link-hint">Подойдёт ссылка с доступом для просмотра.</p>
+            </div>
+            <details class="order-extra">
+              <summary>Добавить номер, форму или комментарий<span aria-hidden="true"></span></summary>
+              <div class="order-extra-fields">
+                <div class="order-pair">
+                  <div class="order-field">
+                    <label for="order-number">Номер на форме</label>
+                    <input id="order-number" name="number" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="Например, 7">
+                  </div>
+                  <div class="order-field">
+                    <label for="order-kit">Цвет формы</label>
+                    <input id="order-kit" name="kit" maxlength="40" placeholder="Например, красная">
+                  </div>
+                </div>
+                <div class="order-field">
+                  <label for="order-notes">Комментарий</label>
+                  <textarea id="order-notes" name="notes" rows="2" maxlength="300" placeholder="Например, на 12:40 есть эпизод, который хочу включить"></textarea>
+                </div>
+              </div>
+            </details>
+          </div>
+          <div class="order-panel order-review">
+            <h2>Твоя <span class="highlight">заявка</span></h2>
+            <p>Проверь черновик. Telegram откроет диалог с Тимуром, где ты сможешь отправить сообщение.</p>
+            <textarea id="order-preview" rows="5" readonly aria-label="Черновик сообщения для Тимура"></textarea>
+            <div class="order-submit">
+              <button type="submit" class="button">Открыть в Telegram<span class="arrow" aria-hidden="true"></span></button>
+              <button type="button" class="copy" id="order-copy">Скопировать</button>
+            </div>
+            <p class="copy-status" id="order-status" role="status"></p>
+          </div>
+        </form>
+        <noscript><a class="button" href="https://t.me/Sellstrikk">Написать Тимуру в Telegram<span class="arrow" aria-hidden="true"></span></a></noscript>
       </section>
     </main>
     <footer>

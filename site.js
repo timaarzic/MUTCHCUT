@@ -3,14 +3,16 @@
 const menuButton = document.querySelector('.menu');
 const mobileNav = document.getElementById('mobile-nav');
 
-const storyGallery = document.querySelector('.story-gallery');
-if (storyGallery && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const galleryObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    storyGallery.classList.add('is-in-view');
-    galleryObserver.disconnect();
+const entranceElements = document.querySelectorAll('.story-gallery, [data-scarf]');
+if (entranceElements.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const entranceObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-in-view');
+      observer.unobserve(entry.target);
+    }
   }, { threshold: .2 });
-  galleryObserver.observe(storyGallery);
+  entranceElements.forEach(element => entranceObserver.observe(element));
 }
 
 function setMenu(open) {
@@ -31,26 +33,6 @@ window.addEventListener('pageshow', () => setMenu(false));
 for (const link of mobileNav.querySelectorAll('a')) {
   link.addEventListener('click', () => setMenu(false));
 }
-
-const copyButton = document.querySelector('.copy');
-if (copyButton) {
-  copyButton.addEventListener('click', async () => {
-    const message = document.getElementById('message');
-    const status = document.querySelector('.copy-status');
-    try {
-      await navigator.clipboard.writeText(message.textContent);
-      status.textContent = 'Текст скопирован.';
-    } catch {
-      const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(message);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = 'Текст выделен. Выбери «Скопировать».';
-    }
-  });
-}
-
 
 for (const button of document.querySelectorAll('.button, .top-cta, .film-play')) {
   button.addEventListener('pointerup', () => button.classList.add('is-kicked'));
@@ -131,11 +113,63 @@ try {
   // A direct campaign link still works when storage is disabled.
 }
 
-if (leadSource) {
-  for (const link of document.querySelectorAll('[data-telegram-draft]')) {
-    const url = new URL(link.href);
-    const draft = url.searchParams.get('text');
-    url.searchParams.set('text', draft + '\nИсточник: ' + leadSource);
-    link.href = url.href;
+const orderForm = document.getElementById('order-form');
+if (orderForm) {
+  const recordingLink = document.getElementById('order-recording-link');
+  const recordingUrl = document.getElementById('order-url');
+  const preview = document.getElementById('order-preview');
+  const copyButton = document.getElementById('order-copy');
+  const status = document.getElementById('order-status');
+
+  function updateOrder() {
+    const sendLater = orderForm.elements.recording.value === 'Пришлю позже';
+    recordingLink.hidden = sendLater;
+    recordingUrl.disabled = sendLater;
+
+    const fields = new FormData(orderForm);
+    const messageFields = [
+      ['Имя', fields.get('player')],
+      ['Позиция', fields.get('position')],
+      ['Запись', fields.get('recording')],
+      ['Ссылка', fields.get('recordingUrl')],
+      ['Номер', fields.get('number')],
+      ['Цвет формы', fields.get('kit')],
+      ['Комментарий', fields.get('notes')],
+      ['Источник', leadSource],
+    ];
+
+    const lines = messageFields.flatMap(([label, value]) => value?.trim() ? [`${label}: ${value.trim()}`] : []);
+    preview.value = `Привет, Тимур! Хочу заказать видеовизитку MATCHCUT.\n\n${lines.join('\n')}`;
+    status.textContent = '';
   }
+
+  orderForm.addEventListener('input', updateOrder);
+  orderForm.addEventListener('invalid', event => {
+    const extra = event.target.closest('details');
+    if (extra) extra.open = true;
+  }, true);
+  window.addEventListener('pageshow', updateOrder);
+  orderForm.addEventListener('submit', event => {
+    event.preventDefault();
+    updateOrder();
+    const chat = new URL('https://t.me/Sellstrikk');
+    chat.searchParams.set('text', preview.value);
+    location.assign(chat.href);
+  });
+  copyButton.addEventListener('click', async () => {
+    if (!orderForm.reportValidity()) return;
+    updateOrder();
+    const message = preview.value;
+    try {
+      await navigator.clipboard.writeText(message);
+      if (preview.value === message) status.textContent = 'Заявка скопирована.';
+    } catch {
+      preview.focus();
+      preview.select();
+      status.textContent = 'Текст выделен. Выбери «Скопировать».';
+    }
+  });
+
+  updateOrder();
+  orderForm.hidden = false;
 }
