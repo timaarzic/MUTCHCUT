@@ -28,7 +28,8 @@ document.addEventListener('keydown', event => {
     menuButton.focus();
   }
 });
-window.matchMedia('(max-width:720px)').addEventListener('change', () => setMenu(false));
+window.matchMedia('(max-width: 720px), (max-width: 960px) and (max-height: 500px) and (pointer: coarse)')
+  .addEventListener('change', () => setMenu(false));
 window.addEventListener('pageshow', () => setMenu(false));
 for (const link of mobileNav.querySelectorAll('a')) {
   link.addEventListener('click', () => setMenu(false));
