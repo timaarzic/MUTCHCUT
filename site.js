@@ -127,6 +127,16 @@ if (orderForm) {
     const sendLater = orderForm.elements.recording.value === 'Пришлю позже';
     recordingLink.hidden = sendLater;
     recordingUrl.disabled = sendLater;
+    let linkError = '';
+    if (!sendLater && recordingUrl.value && !recordingUrl.validity.typeMismatch && !recordingUrl.validity.patternMismatch) {
+      try {
+        const { username, password } = new URL(recordingUrl.value);
+        if (username || password) linkError = 'Пришли ссылку для просмотра без логина и пароля в адресе.';
+      } catch {
+        linkError = 'Проверь адрес ссылки на запись.';
+      }
+    }
+    recordingUrl.setCustomValidity(linkError);
 
     const fields = new FormData(orderForm);
     const positions = fields.getAll('position');
@@ -135,7 +145,7 @@ if (orderForm) {
       ['Имя', fields.get('player')],
       [positions.length > 1 ? 'Позиции' : 'Позиция', positions.join(', ')],
       ['Запись', fields.get('recording')],
-      ['Ссылка', fields.get('recordingUrl')],
+      ['Ссылка', recordingUrl.validity.valid ? fields.get('recordingUrl') : ''],
       ['Номер', fields.get('number')],
       ['Цвет формы', fields.get('kit')],
       ['Комментарий', fields.get('notes')],
