@@ -1,0 +1,167 @@
+/* Seasonal layer. The original type, spacing of the wordmark and artwork are kept. */
+.winter-emblem {
+  display: block;
+  position: relative;
+  flex: none;
+  pointer-events: none;
+}
+.winter-emblem::after {
+  content: "";
+  position: absolute;
+  left: -27%;
+  bottom: 65%;
+  width: 128%;
+  aspect-ratio: 128 / 90;
+  background: url(winter-hat.svg) center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px #13060b99);
+  transform-origin: 70% 77%;
+}
+.scarf-band .winter-emblem { width: clamp(20px,3.1vw,41px); }
+.scarf-band .winter-emblem::after { bottom: 71%; width: 114%; left: -20%; }
+.scarf-band .winter-emblem:last-child::after { transform: scaleX(-1); transform-origin: 61% center; }
+
+.snow-switch {
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin-left: -10px;
+  border-radius: 50%;
+  color: #a3afa7;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.snow-switch[aria-pressed="true"] { color: #ebfaff; }
+.snow-switch[aria-pressed="true"] svg { filter: drop-shadow(0 0 6px #adf5fc80); }
+.snow-switch[aria-pressed="true"] .snow-off { display: none; }
+.snow-switch:is(:hover, :focus-visible) { color: var(--accent); border-color: var(--edge); }
+.snow-switch:active { background: var(--panel); }
+@media (prefers-reduced-motion: no-preference) {
+  .winter-emblem::after, .snow-switch svg { transition: transform .4s var(--ease); }
+  .snow-switch[aria-pressed="true"] svg { transform: rotate(60deg); }
+  .brand:is(:hover,:focus-visible) .winter-emblem::after { transform: rotate(-8deg) translateY(-2px); }
+}
+
+/* Flakes sit between the background and every content wrapper. */
+main {
+  position: relative;
+  isolation: isolate;
+  --spruce: clamp(130px,20vw,306px);
+  padding-bottom: 40px;
+}
+main:has(.hero) { --spruce: clamp(136px,23vw,340px); background: linear-gradient(var(--base) 50%,var(--panel) 50%); }
+.hero, .process-section { isolation: auto; }
+main > .wrap, main > section > .wrap { position: relative; z-index: 1; }
+.winter-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+main::before, main::after, .winter-lights {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+}
+main::before, main::after {
+  content: "";
+  z-index: 2;
+  width: var(--spruce);
+  aspect-ratio: 320 / 112;
+  background: url(winter-fir.svg) top left / contain no-repeat;
+  filter: drop-shadow(1px 5px 4px #040e0d66);
+}
+main::before { left: 0; }
+main::after { right: 0; transform: scaleX(-1); }
+.winter-lights {
+  width: 100%;
+  left: 0;
+  height: 64px;
+  background: url(winter-lights.svg) 0 0 / 370px auto round no-repeat;
+  z-index: 1;
+}
+@keyframes winter-glow { from { opacity: .78; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .snowing .winter-lights { animation: winter-glow 3.8s ease-in-out infinite alternate; }
+}
+/* Keep hanging ornaments clear of the first heading, even at anchor links. */
+main > .wrap:first-child, main > .order-page#write {
+  padding-top: clamp(58px,7.1vw,109px);
+}
+main > .hero { padding-top: max(8svh,clamp(68px,7.7vw,120px)); }
+.button:not(.hero-preview)::after, .top-cta::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 1px;
+  top: -8px;
+  width: min(52%,118px);
+  height: 11px;
+  background: url(winter-frost.svg) 0 100% / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px #263f483d);
+}
+.top-cta::after { height: 9px; top: -6px; }
+
+/* The bank is attached to the page end, never to the viewport. */
+.site-footer { position: relative; z-index: 1; border-top-color: #a9c8cd; }
+.site-footer::before, .site-footer::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  pointer-events: none;
+}
+.site-footer::before {
+  bottom: calc(100% + clamp(8px,1vw,14px) * var(--snow-depth,.55));
+  width: clamp(65px,6.8vw,90px);
+  aspect-ratio: 150 / 114;
+  left: 50%;
+  transform: translateX(-50%);
+  background: url(winter-striker.svg) bottom center / contain no-repeat;
+}
+.site-footer::after {
+  left: 0;
+  width: 100%;
+  height: clamp(23px,2.55vw,36px);
+  background: url(winter-bank.svg) center bottom / 100% 100% no-repeat;
+  transform: scaleY(var(--snow-depth,.55));
+  transform-origin: 50% 100%;
+}
+.footer-bar { min-height: 77px; padding-block: 12px 6px; }
+@media (max-width: 870px) {
+  .bar { gap: 12px; }
+  .bar .snow-switch { margin-left: -6px; }
+  .winter-lights { background-size: 278px auto; }
+}
+@media (max-width: 720px), (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
+  .bar { gap: 7px; }
+  .bar .snow-switch { margin-left: -2px; }
+  main > .hero { padding-top: clamp(100px,30vw,206px); }
+  main > .wrap:first-child, main > .order-page#write { padding-top: 53px; }
+  .site-footer::after { background-size: max(690px,100%) 100%; }
+}
+@media (max-width: 480px) {
+  main { --spruce: 30vw; }
+  main:has(.hero) { --spruce: 37vw; }
+  .winter-lights { background-size: 220px auto; }
+  main > .wrap:first-child, main > .order-page#write { padding-top: clamp(41px,11vw,52px); }
+  .footer-bar { padding-block: 16px 9px; }
+}
+@media (max-width: 370px) {
+  .bar { gap: 3px; }
+  .bar .brand { font-size: 21px; gap: 5px; }
+  .bar .top-cta { padding-inline: 7px; font-size: 13px; }
+  .bar .top-cta .arrow { display: none; }
+}
+@media (max-width: 335px) {
+  .bar .brand { font-size: 19px; }
+  .bar .snow-switch { flex-basis: 36px; }
+}
+@media (max-width: 960px) and (max-height: 500px) and (pointer: coarse) {
+  main > .hero { padding-top: 71px; }
+}
+@media print {
+  .snow-switch, .winter-snow, .winter-lights, main::after, main::before { display: none; }
+}

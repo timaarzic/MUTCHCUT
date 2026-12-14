@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 90">
+  <defs>
+    <linearGradient id="velvet" x1=".24" y1=".2" x2=".73" y2=".94">
+      <stop stop-color="#ff5d51"/><stop offset=".33" stop-color="#f72834"/>
+      <stop offset=".7" stop-color="#d20d2a"/><stop offset="1" stop-color="#970f24"/>
+    </linearGradient>
+    <linearGradient id="wool" x2=".12" y2="1">
+      <stop stop-color="#fffef5"/><stop offset=".65" stop-color="#fffdf2"/><stop offset="1" stop-color="#c2d6e4"/>
+    </linearGradient>
+    <radialGradient id="bobble" cx=".35" cy=".29" r=".72">
+      <stop stop-color="white"/><stop offset=".55" stop-color="#fffef4"/><stop offset="1" stop-color="#c1d3df"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#470d1d" stroke-linejoin="round" stroke-width="2.6">
+    <path fill="url(#velvet)" d="M14 61C16 37 28 16 50 7 69 0 78 5 87 14 99 24 102 38 114 49L43 74 37 38Q26 43 21 63Z"/>
+    <path fill="#a71124" stroke="none" d="M16 59Q23 36 47 25L39 39 45 53Q60 55 81 43L45 68 36 39Q27 42 21 62Z"/>
+    <path fill="#fef2d3" opacity=".37" stroke="none" d="M25 36Q43 3 70 8L58 12Q47 14 25 36M87 35Q67 23 58 27Q75 18 87 35"/>
+    <path fill="url(#wool)" d="M37 60Q37 55 45 53C58 45 87 35 106 36Q111 33 115 37Q121 37 122 43L125 53Q126 61 119 62C96 60 70 71 52 82Q44 86 41 79Q37 77 37 72Q32 65 37 60Z"/>
+    <path fill="url(#bobble)" d="M4 64Q2 57 9 54Q11 49 18 51Q23 47 27 54Q34 55 33 63Q37 67 31 72Q31 79 23 79Q19 84 13 80Q6 81 6 74Q0 71 4 64Z"/>
+  </g>
+  <path d="M45 63Q65 47 108 42" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  <path fill="#fff" d="M13 59L15 54 17 59 23 60 17 62 15 68 13 62 8 60Z"/>
+</svg>
