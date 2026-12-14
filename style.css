@@ -192,14 +192,16 @@ header {
 .match-scarf {
   --band-height: clamp(62px,6.4vw,100px);
   --tail-width: clamp(32px,7vw,108px);
+  --tail-inset: clamp(8px,1vw,16px);
+  --tail-top: calc(var(--band-height) * .18);
   --knit: repeating-linear-gradient(105deg,#edf8c819 0 1px,transparent 1px 3px),
     repeating-linear-gradient(0deg,#080b08a0 0 1px,transparent 1px 3px);
   position: relative;
   isolation: isolate;
   z-index: 1;
-  overflow-x: clip;
-  padding: 4px 0;
-  background: linear-gradient(var(--base) 50%,var(--panel) 50%);
+  /* Keep the fringe inside the section on engines that clip both axes. */
+  padding: 4px 0 calc(var(--band-height) * .55);
+  background: linear-gradient(var(--base) calc(4px + var(--band-height) / 2),var(--panel) 0);
 }
 .scarf-band {
   position: relative;
@@ -245,15 +247,14 @@ header {
   --hang: -11deg;
   position: absolute;
   z-index: 1;
-  top: 18%;
-  left: 0;
+  top: var(--tail-top);
+  left: var(--tail-inset);
   width: var(--tail-width);
   height: calc(var(--band-height) * 1.25);
   transform-origin: 50% 6%;
   transform: rotate(var(--hang));
-  filter: drop-shadow(3px 6px 3px #080b07bb);
 }
-.scarf-tail--right { --hang: 11deg; left: auto; right: 0; }
+.scarf-tail--right { --hang: 11deg; left: auto; right: var(--tail-inset); }
 .scarf-tail::before, .scarf-tail::after { content: ""; position: absolute; inset-inline: 0; }
 .scarf-tail::before {
   inset-block: 0 14%;
